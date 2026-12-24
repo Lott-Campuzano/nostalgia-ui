@@ -1,0 +1,133 @@
+/* ============================================================================
+   Bokeh — Capa óptica de enfoque y desenfoque de lente (sin motion blur)
+   Modos: profundidad, de-lente, miniatura (tilt-shift), fondo, selectivo, radial.
+   Respeta [data-nostalgia-low-power="true"], prefers-reduced-transparency y reduced-motion.
+   ============================================================================ */
+
+:root {
+  --bokeh-radius: 14px;
+  --bokeh-focal-plane: 0.45;
+  --bokeh-focal-x: 50%;
+  --bokeh-focal-y: 50%;
+  --bokeh-focal-band: 38%;
+  --bokeh-falloff: 1.25;
+  --bokeh-highlight: 0.45;
+}
+
+.nui-bokeh-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity 200ms ease, backdrop-filter 200ms ease;
+}
+
+[data-bokeh="on"] > .nui-bokeh-layer {
+  opacity: 1;
+}
+
+/* 1. Profundidad de campo */
+[data-bokeh="on"][data-bokeh-mode="profundidad"] > .nui-bokeh-layer {
+  backdrop-filter: blur(var(--bokeh-radius)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--bokeh-radius)) saturate(1.12);
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.92) 0%,
+    transparent calc(var(--bokeh-focal-plane) * 100% - var(--bokeh-focal-band) * 0.45),
+    transparent calc(var(--bokeh-focal-plane) * 100% + var(--bokeh-focal-band) * 0.45),
+    rgb(0 0 0 / 0.92) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.92) 0%,
+    transparent calc(var(--bokeh-focal-plane) * 100% - var(--bokeh-focal-band) * 0.45),
+    transparent calc(var(--bokeh-focal-plane) * 100% + var(--bokeh-focal-band) * 0.45),
+    rgb(0 0 0 / 0.92) 100%
+  );
+}
+
+/* 2. Discos de apertura (de-lente) */
+[data-bokeh="on"][data-bokeh-mode="de-lente"] > .nui-bokeh-layer {
+  backdrop-filter: blur(calc(var(--bokeh-radius) * 0.5)) brightness(1.04) saturate(1.24);
+  -webkit-backdrop-filter: blur(calc(var(--bokeh-radius) * 0.5)) brightness(1.04) saturate(1.24);
+  background-image:
+    radial-gradient(circle at 14% 24%, rgb(var(--pigmento-primary-rgb, 80 110 240) / calc(var(--bokeh-highlight) * 0.45)) 0 38px, transparent 52px),
+    radial-gradient(circle at 86% 22%, rgb(var(--pigmento-tertiary-rgb, 230 90 150) / calc(var(--bokeh-highlight) * 0.42)) 0 32px, transparent 46px),
+    radial-gradient(circle at 82% 82%, rgb(var(--pigmento-secondary-rgb, 60 180 220) / calc(var(--bokeh-highlight) * 0.4)) 0 46px, transparent 62px),
+    radial-gradient(circle at 18% 80%, rgb(255 215 100 / calc(var(--bokeh-highlight) * 0.34)) 0 28px, transparent 42px);
+  mask-image: radial-gradient(circle at var(--bokeh-focal-x) var(--bokeh-focal-y), transparent 24%, black 86%);
+  -webkit-mask-image: radial-gradient(circle at var(--bokeh-focal-x) var(--bokeh-focal-y), transparent 24%, black 86%);
+}
+
+/* 3. Tilt-shift (miniatura) */
+[data-bokeh="on"][data-bokeh-mode="miniatura"] > .nui-bokeh-layer {
+  backdrop-filter: blur(var(--bokeh-radius)) contrast(1.06) saturate(1.22);
+  -webkit-backdrop-filter: blur(var(--bokeh-radius)) contrast(1.06) saturate(1.22);
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    transparent calc(50% - var(--bokeh-focal-band) / 2),
+    transparent calc(50% + var(--bokeh-focal-band) / 2),
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    transparent calc(50% - var(--bokeh-focal-band) / 2),
+    transparent calc(50% + var(--bokeh-focal-band) / 2),
+    black 100%
+  );
+}
+
+/* 4. Separación de fondo */
+[data-bokeh="on"][data-bokeh-mode="fondo"] > .nui-bokeh-layer {
+  z-index: 0;
+  backdrop-filter: blur(var(--bokeh-radius)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--bokeh-radius)) saturate(1.2);
+  background:
+    radial-gradient(ellipse 60% 45% at 18% 20%, rgb(var(--pigmento-primary-rgb, 80 110 240) / 0.22), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 84% 78%, rgb(var(--pigmento-tertiary-rgb, 180 90 220) / 0.18), transparent 68%);
+}
+
+/* 5. Foco por cursor (selectivo) */
+[data-bokeh="on"][data-bokeh-mode="selectivo"] > .nui-bokeh-layer {
+  backdrop-filter: blur(var(--bokeh-radius));
+  -webkit-backdrop-filter: blur(var(--bokeh-radius));
+  mask-image: radial-gradient(
+    circle clamp(90px, 28%, 220px) at var(--bokeh-focal-x) var(--bokeh-focal-y),
+    transparent 42%,
+    black 96%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle clamp(90px, 28%, 220px) at var(--bokeh-focal-x) var(--bokeh-focal-y),
+    transparent 42%,
+    black 96%
+  );
+}
+
+/* 6. Caída radial */
+[data-bokeh="on"][data-bokeh-mode="radial"] > .nui-bokeh-layer {
+  backdrop-filter: blur(var(--bokeh-radius)) saturate(1.14);
+  -webkit-backdrop-filter: blur(var(--bokeh-radius)) saturate(1.14);
+  mask-image: radial-gradient(circle at var(--bokeh-focal-x) var(--bokeh-focal-y), transparent 28%, black 82%);
+  -webkit-mask-image: radial-gradient(circle at var(--bokeh-focal-x) var(--bokeh-focal-y), transparent 28%, black 82%);
+}
+
+/* Degradación en bajo consumo y accesibilidad */
+[data-nostalgia-low-power="true"] .nui-bokeh-layer,
+[data-bokeh-low-power="true"] > .nui-bokeh-layer {
+  opacity: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .nui-bokeh-layer {
+    opacity: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

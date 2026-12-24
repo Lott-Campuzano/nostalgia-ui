@@ -1,0 +1,108 @@
+/* ============================================================================
+   Nostalgia CSS — Capas base, presets neutros `data-font-preset` y clases
+   semánticas mínimas para uso en HTML/CSS/JS sin React.
+   ============================================================================ */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--nui-bg);
+    color: var(--nui-fg);
+    font-family: var(--nui-font-sans);
+    font-size: var(--nui-text-body);
+    line-height: 1.55;
+    overflow-x: hidden;
+    transition: var(--nui-mode-transition);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-family: var(--nui-font-display);
+    letter-spacing: var(--nui-tracking-display);
+    text-wrap: balance;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+@layer tokens {
+  /* Presets neutros `data-font-preset` desacoplados del tema de color */
+  [data-font-preset="editorial"] {
+    --nui-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --nui-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --nui-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  [data-font-preset="moderno"] {
+    --nui-font-display: "Space Grotesk", system-ui, sans-serif;
+    --nui-font-sans: "DM Sans", system-ui, sans-serif;
+    --nui-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  [data-font-preset="expresivo"] {
+    --nui-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --nui-font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --nui-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  [data-font-preset="humanista"] {
+    --nui-font-display: "Newsreader", Georgia, serif;
+    --nui-font-sans: "Source Sans 3", system-ui, sans-serif;
+    --nui-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  [data-font-preset="tecnico"] {
+    --nui-font-display: "Space Grotesk", system-ui, sans-serif;
+    --nui-font-sans: "Work Sans", system-ui, sans-serif;
+    --nui-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+}
+
+@layer components {
+  .nui-card {
+    background-color: rgb(var(--nui-surface-rgb) / var(--nui-opacity));
+    border: 1px solid var(--nui-border);
+    border-radius: var(--nui-radius);
+    padding: var(--nui-space-md);
+    box-shadow: var(--nui-shadow);
+  }
+
+  .nui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--nui-border);
+    background-color: var(--nui-surface-2);
+    color: var(--nui-fg);
+    font-family: var(--nui-font-mono);
+    font-size: 0.75rem;
+  }
+
+  .nui-badge[data-tone="accent"] {
+    background-color: var(--nui-accent);
+    color: var(--nui-on-accent);
+    border-color: transparent;
+  }
+}

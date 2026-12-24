@@ -1,39 +1,90 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { audaz, useReducedMotion, type HTMLAudazProps } from "../audaz/index.tsx";
-import { resolveComponentState, type StatefulProps } from "../types.ts";
+import { useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
+import {
+  CapabilityOverlays,
+  splitCapabilityProps,
+  useResolvedCapabilities,
+} from "../capabilities/CapabilitySurface.tsx";
+import {
+  resolveComponentState,
+  type NostalgiaCapabilityProps,
+  type StatefulProps,
+} from "../types.ts";
 
 export interface ButtonProps
-  extends Omit<HTMLAudazProps<"button">, "children">,
-    StatefulProps {
-  variant?: "default" | "signal" | "ghost";
+  extends Omit<HTMLMotionProps<"button">, "children" | "onPointerMove" | "onPointerLeave">,
+    StatefulProps,
+    NostalgiaCapabilityProps {
+  variant?: "default" | "accent" | "tonal" | "ghost";
   size?: "sm" | "md" | "lg";
   children: ReactNode;
+  onPointerMove?: ButtonHTMLAttributes<HTMLButtonElement>["onPointerMove"];
+  onPointerLeave?: ButtonHTMLAttributes<HTMLButtonElement>["onPointerLeave"];
 }
 
-export function Button({
-  variant = "default",
-  size = "md",
-  className = "",
-  children,
-  state: explicitState,
-  loading,
-  error,
-  disabled,
-  empty,
-  emptyLabel: _emptyLabel,
-  ...rest
-}: ButtonProps) {
-  const reduced = useReducedMotion();
+export function Button(props: ButtonProps) {
+  const { caps, rest } = splitCapabilityProps(props);
+  const {
+    variant = "default",
+    size = "md",
+    className = "",
+    children,
+    state: explicitState,
+    loading,
+    error,
+    disabled,
+    empty,
+    emptyLabel: _emptyLabel,
+    onPointerMove,
+    onPointerLeave,
+    style,
+    ...buttonRest
+  } = rest;
+
+  const ref = useRef<HTMLButtonElement | null>(null);
+  const resolved = useResolvedCapabilities(caps, ref);
+  const reduced = Boolean(useReducedMotion() || resolved.effectiveReducedMotion);
   const state = resolveComponentState({ state: explicitState, loading, error, disabled, empty });
   const isDisabled = state === "disabled" || state === "loading";
 
+  // Objetivo táctil garantizado >= 44px en todos los tamaños (incluyendo sm)
   const sizeClass =
-    size === "sm" ? "min-h-9 px-3 text-xs" : size === "lg" ? "min-h-12 px-5 text-sm" : "min-h-[44px] px-4 text-sm";
+    size === "sm"
+      ? "min-h-[44px] min-w-[44px] px-3 text-xs"
+      : size === "lg"
+        ? "min-h-12 min-w-[44px] px-5 text-sm"
+        : "min-h-[44px] min-w-[44px] px-4 text-sm";
+
+  const variantStyle =
+    variant === "accent"
+      ? {
+          backgroundColor: "var(--nui-accent)",
+          color: "var(--nui-on-accent)",
+          borderColor: "transparent",
+        }
+      : variant === "tonal"
+        ? {
+            backgroundColor: "var(--nui-accent-container)",
+            color: "var(--nui-on-accent-container)",
+            borderColor: "var(--nui-border)",
+          }
+        : variant === "ghost"
+          ? {
+              backgroundColor: "transparent",
+              color: "var(--nui-fg)",
+              borderColor: "transparent",
+            }
+          : {
+              backgroundColor: "rgb(var(--nui-surface-rgb) / var(--nui-opacity, 0.94))",
+              color: "var(--nui-fg)",
+              borderColor: "var(--nui-border-strong)",
+            };
 
   return (
-    <audaz.button
+    <motion.button
+      ref={ref}
       type="button"
       data-component="button"
       data-variant={variant}
@@ -42,11 +93,30 @@ export function Button({
       disabled={isDisabled}
       whileHover={isDisabled || reduced ? undefined : { y: -1 }}
       whileTap={isDisabled || reduced ? undefined : { scale: 0.97 }}
-      className={`ns-btn ns-interactive inline-flex items-center justify-center gap-2 border font-medium ${sizeClass} ${className}`}
-      {...rest}
+      transition={resolved.spring}
+      onPointerMove={(e) => {
+        resolved.onPointerMoveVelocity?.(e);
+        onPointerMove?.(e);
+      }}
+      onPointerLeave={(e) => {
+        resolved.onPointerLeaveVelocity?.();
+        onPointerLeave?.(e);
+      }}
+      className={`nui-btn relative inline-flex items-center justify-center gap-2 overflow-hidden border font-medium ${sizeClass} ${className}`}
+      style={{
+        borderRadius: "var(--nui-radius-btn)",
+        ...variantStyle,
+        ...resolved.wrapperStyle,
+        ...style,
+      }}
+      {...resolved.dataAttrs}
+      {...buttonRest}
     >
-      {state === "loading" ? <span aria-hidden="true">◌</span> : null}
-      <span>{children}</span>
-    </audaz.button>
+      <CapabilityOverlays resolved={resolved} />
+      <span className="relative z-10 inline-flex items-center gap-2">
+        {state === "loading" ? <span aria-hidden="true">◌</span> : null}
+        <span>{children}</span>
+      </span>
+    </motion.button>
   );
 }

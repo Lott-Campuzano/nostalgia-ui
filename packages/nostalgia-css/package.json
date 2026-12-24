@@ -1,28 +1,19 @@
 {
-  "name": "@lott-campuzano/nostalgia-css",
-  "version": "0.0.0",
-  "description": "Nostalgia CSS — Réplica sin React de los 30 presets, 13 componentes, 8 estados, capas CSS, motores (Fractal, Bokeh, Pigmento, Serifa), motor de animaciones Audaz (basado en Framer Motion MIT) y runtime JIT de Nostalgia Tailwind Engine (basado en Tailwind CSS MIT).",
+  "name": "@nostalgia/css",
+  "version": "1.0.0",
+  "description": "Nostalgia CSS v1 — Canal ligero para HTML/CSS/JS puro: tokens --nui-* y --pigmento-*, adaptación sin media queries, data-font-preset y clases base de superficie y accesibilidad (sin duplicar la lógica React de los 13 componentes).",
   "license": "MIT",
-  "author": "Lott-Campuzano",
+  "author": "Lott Campuzano",
   "type": "module",
-  "main": "./src/runtime/engines.js",
-  "scripts": {
-    "test": "node tests/nostalgia-css.test.mjs && node tests/motion.test.mjs"
-  },
+  "style": "./src/nostalgia.css",
   "exports": {
-    ".": "./src/runtime/engines.js",
+    ".": "./src/nostalgia.css",
+    "./nostalgia.css": "./src/nostalgia.css",
     "./layers.css": "./src/styles/layers.css",
-    "./responsive-auto.css": "./src/styles/responsive-auto.css",
-    "./audaz": "./src/audaz/index.js",
-    "./audaz.css": "./src/audaz/audaz.css",
-    "./tailwind": "./src/tailwind/index.js",
-    "./tailwind/preflight.css": "./src/tailwind/preflight.css",
-    "./motion": "./src/motion/index.js",
-    "./motion.css": "./src/motion/motion.css"
+    "./responsive-auto.css": "./src/styles/responsive-auto.css"
   },
   "files": [
     "src",
-    "docs",
     "README.md",
     "LICENSE"
   ],

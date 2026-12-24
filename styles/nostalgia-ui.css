@@ -1,10 +1,8 @@
 /* ============================================================================
-   Nostalgia UI — Hoja maestra de estilos del núcleo agnóstico
-   Importa tokens base, variantes anatómicas de los 30 presets y fallbacks de Fractal/Bokeh.
+   Nostalgia v1 — Hoja maestra de estilos del núcleo
+   Importa tokens neutros (--nui-* / --pigmento-*), Liquid Glass (24 acabados) y Bokeh.
    ============================================================================ */
 
 @import "../src/tokens/base.css";
-@import "../src/themes/presets-01-15.css";
-@import "../src/themes/presets-16-30.css";
-@import "../engines/fractal/fallback.css";
+@import "../src/glass/fallback.css";
 @import "../engines/bokeh/fallback.css";
