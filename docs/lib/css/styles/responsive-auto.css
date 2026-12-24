@@ -1,0 +1,49 @@
+/* ============================================================================
+   Nostalgia CSS — Adaptación intrínseca sin media queries manuales por vista
+   - Container queries (`@container`) por bloque
+   - Rejillas fluidas con `auto-fit` y `minmax(min(100%, ...), 1fr)`
+   - Escalas fluidas con `clamp()` y safe-area móvil
+   - Objetivos táctiles >= 44px
+   ============================================================================ */
+
+@layer utilities {
+  .nui-shell {
+    width: min(100% - clamp(1.25rem, 4vw, 3rem), 76rem);
+    margin-inline: auto;
+    container-type: inline-size;
+    container-name: nui-shell;
+  }
+
+  .nui-auto-grid {
+    display: grid;
+    gap: clamp(0.85rem, 0.6rem + 1vw, 1.5rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  }
+
+  .nui-auto-grid-tight {
+    display: grid;
+    gap: clamp(0.65rem, 0.5rem + 0.6vw, 1rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+
+  .nui-fluid-display {
+    font-size: var(--nui-text-display);
+    line-height: 1.06;
+  }
+
+  .nui-fluid-title {
+    font-size: var(--nui-text-title);
+    line-height: 1.18;
+  }
+
+  .nui-safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  @container nui-shell (max-width: 560px) {
+    .nui-stack-compact {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}

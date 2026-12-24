@@ -1,0 +1,12 @@
+/* ============================================================================
+   Nostalgia CSS v1 (`nostalgia/css`)
+   Canal ligero para HTML/CSS/JS puro: tokens --nui-* y --pigmento-*,
+   presets neutros data-font-preset, adaptación sin media queries y clases base.
+   No duplica la lógica interactiva de los 13 componentes de React.
+   ============================================================================ */
+
+@import "../../../src/tokens/base.css";
+@import "../../../src/glass/fallback.css";
+@import "../../../engines/bokeh/fallback.css";
+@import "./styles/layers.css";
+@import "./styles/responsive-auto.css";

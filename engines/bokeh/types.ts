@@ -1,33 +1,38 @@
 /**
- * Bokeh — Motor de desenfoque óptico con 7 modos fotográficos realistas,
- * control de apertura/diafragma, modo bajo consumo y respeto a prefers-reduced-motion.
+ * Bokeh — Capa de enfoque y desenfoque de lente (Nostalgia v1).
+ * Exclusivamente óptico (profundidad de campo, apertura f-stop, tilt-shift,
+ * separación de fondo, foco por cursor y discos de apertura).
+ * El motion blur acoplado a velocidad vive en `nostalgia/motion`.
  */
 
 export type BokehModeId =
-  | "movimiento"
-  | "radial"
+  | "profundidad"
+  | "de-lente"
   | "miniatura"
-  | "gaussiano"
   | "fondo"
   | "selectivo"
-  | "de-lente";
+  | "radial";
 
 export interface BokehOpticalParams {
-  /** Intensidad de radio en píxeles [0..40] */
+  /** Intensidad base de desenfoque en píxeles [0..40] */
   radiusPx: number;
-  /** Apertura equivalente f-stop [1.2 .. 16.0] */
+  /** Apertura f-stop equivalente [1.2 .. 16.0] (f/1.2 = máxima profundidad de campo superficial) */
   aperture: number;
-  /** Ángulo direccional para modo movimiento (grados 0..360) */
-  angleDeg: number;
-  /** Centro focal normalizado [0..1] para radial/selectivo */
+  /** Plano focal normalizado [0..1] (0 = primer plano, 1 = infinito) */
+  focalPlane: number;
+  /** Coordenadas del punto focal [0..1] para selectivo / cursor / radial */
   focalX: number;
   focalY: number;
-  /** Ancho de banda enfocada [0.1..0.9] para miniatura (tilt-shift) */
+  /** Ancho de banda nítida [0.1..0.9] para miniatura (tilt-shift) y profundidad */
   focalBand: number;
-  /** Hojas del diafragma [5..9] para modo de lente */
+  /** Curva de caída óptica fuera de foco [0.4..2.5] */
+  falloff: number;
+  /** Hojas del diafragma [5..9] para forma de discos de apertura */
   bladeCount: number;
-  /** Ganancia especular de discos bokeh [0..1] */
+  /** Ganancia especular de discos bokeh en altas luces [0..1] */
   highlightGain: number;
+  /** Seguimiento opcional del punto focal con el cursor (respetando reduced-motion) */
+  cursorFollow: boolean;
 }
 
 export interface BokehModeSpec {
@@ -35,10 +40,7 @@ export interface BokehModeSpec {
   label: string;
   description: string;
   defaults: BokehOpticalParams;
-  /** Tope seguro de radio en modo bajo consumo */
   lowPowerRadiusCap: number;
-  /** Indica si depende de animación/dirección que se atenúa en prefers-reduced-motion */
-  motionSensitive: boolean;
 }
 
 export interface BokehConfig extends BokehOpticalParams {
@@ -49,6 +51,11 @@ export interface BokehConfig extends BokehOpticalParams {
 
 export interface BokehController {
   update: (patch: Partial<BokehConfig>) => void;
-  getState: () => BokehConfig & { reducedMotion: boolean; effectiveRadiusPx: number };
+  setFocalPoint: (x: number, y: number) => void;
+  getState: () => BokehConfig & {
+    reducedMotion: boolean;
+    reducedTransparency: boolean;
+    effectiveRadiusPx: number;
+  };
   destroy: () => void;
 }

@@ -11,5 +11,15 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "src/**/*.d.ts", "engines/**/*.ts", "selectors/**/*.ts", "tailwind.preset.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.js",
+    "src/**/*.d.ts",
+    "engines/**/*.ts",
+    "selectors/**/*.ts",
+    "packages/react-nostalgia/src/**/*.ts",
+    "packages/react-nostalgia/src/**/*.tsx",
+    "tailwind.preset.ts"
+  ]
 }

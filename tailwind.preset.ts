@@ -1,48 +1,57 @@
 /**
- * Nostalgia UI — Preset de Nostalgia Tailwind Engine (réplica interna de Tailwind CSS).
- * Conecta las variables CSS reactivas a `data-theme`, `data-font-preset`, `data-mode`,
- * `--ui-opacity`, `--ui-radius` y `--ui-radius-media`. Sin dependencia externa de `tailwindcss`.
- *
- * Créditos y atribución obligatoria:
- * Basado en Tailwind CSS (Tailwind Labs Inc., licencia MIT — https://github.com/tailwindlabs/tailwindcss).
+ * Nostalgia v1 — Preset ligero para Tailwind CSS oficial (https://tailwindcss.com/docs).
+ * Conecta utilidades Tailwind con las variables reactivas `--nui-*` y `--pigmento-*`
+ * generadas por Pigmento + Material You Expressive y Serifa (`data-font-preset`).
  */
-import type { NostalgiaTailwindConfig } from "./engines/tailwind/types.ts";
 
-const nostalgiaTailwindPreset: Partial<NostalgiaTailwindConfig> = {
+export interface NostalgiaTailwindPreset {
+  theme: {
+    extend: {
+      colors: Record<string, string>;
+      borderRadius: Record<string, string>;
+      fontFamily: Record<string, string[]>;
+    };
+  };
+}
+
+const nostalgiaTailwindPreset: NostalgiaTailwindPreset = {
   theme: {
     extend: {
       colors: {
-        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
-        paper: "rgb(var(--paper-rgb) / <alpha-value>)",
-        "paper-dim": "rgb(var(--paper-dim-rgb) / <alpha-value>)",
-        surface: "rgb(var(--surface-rgb) / <alpha-value>)",
-        "surface-2": "rgb(var(--surface-2-rgb) / <alpha-value>)",
-        "surface-3": "rgb(var(--surface-3-rgb) / <alpha-value>)",
-        line: "rgb(var(--line-rgb) / <alpha-value>)",
-        "line-strong": "rgb(var(--line-strong-rgb) / <alpha-value>)",
-        muted: "rgb(var(--muted-rgb) / <alpha-value>)",
-        live: "rgb(var(--live-rgb) / <alpha-value>)",
-        signal: "rgb(var(--signal-rgb) / <alpha-value>)",
-        acid: "rgb(var(--acid-rgb) / <alpha-value>)",
+        // Superficies tonales M3 Expressive (Pigmento)
+        surface: "rgb(var(--pigmento-surface-rgb) / <alpha-value>)",
+        "surface-dim": "rgb(var(--pigmento-surface-dim-rgb) / <alpha-value>)",
+        "surface-bright": "rgb(var(--pigmento-surface-bright-rgb) / <alpha-value>)",
+        "surface-lowest": "rgb(var(--pigmento-surface-container-lowest-rgb) / <alpha-value>)",
+        "surface-low": "rgb(var(--pigmento-surface-container-low-rgb) / <alpha-value>)",
+        "surface-container": "rgb(var(--pigmento-surface-container-rgb) / <alpha-value>)",
+        "surface-high": "rgb(var(--pigmento-surface-container-high-rgb) / <alpha-value>)",
+        "surface-highest": "rgb(var(--pigmento-surface-container-highest-rgb) / <alpha-value>)",
+        "on-surface": "rgb(var(--pigmento-on-surface-rgb) / <alpha-value>)",
+        "on-surface-variant": "rgb(var(--pigmento-on-surface-variant-rgb) / <alpha-value>)",
+        // Roles semánticos de acento
+        primary: "rgb(var(--pigmento-primary-rgb) / <alpha-value>)",
+        "on-primary": "rgb(var(--pigmento-on-primary-rgb) / <alpha-value>)",
+        "primary-container": "rgb(var(--pigmento-primary-container-rgb) / <alpha-value>)",
+        "on-primary-container": "rgb(var(--pigmento-on-primary-container-rgb) / <alpha-value>)",
+        secondary: "rgb(var(--pigmento-secondary-rgb) / <alpha-value>)",
+        "on-secondary": "rgb(var(--pigmento-on-secondary-rgb) / <alpha-value>)",
+        tertiary: "rgb(var(--pigmento-tertiary-rgb) / <alpha-value>)",
+        "on-tertiary": "rgb(var(--pigmento-on-tertiary-rgb) / <alpha-value>)",
+        outline: "rgb(var(--pigmento-outline-rgb) / <alpha-value>)",
+        "outline-variant": "rgb(var(--pigmento-outline-variant-rgb) / <alpha-value>)",
+        error: "rgb(var(--pigmento-error-rgb) / <alpha-value>)",
+        success: "rgb(var(--nui-success-rgb) / <alpha-value>)",
       },
       borderRadius: {
-        ui: "var(--ui-radius)",
-        "ui-btn": "var(--ui-radius-btn)",
-        "ui-media": "var(--ui-radius-media)",
+        nui: "var(--nui-radius)",
+        "nui-btn": "var(--nui-radius-btn)",
+        "nui-media": "var(--nui-radius-media)",
       },
       fontFamily: {
-        display: ["var(--font-display)", '"Times New Roman"', "Times", "Georgia", "serif"],
-        sans: ["var(--font-sans)", '"Inter"', "system-ui", "-apple-system", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-      },
-      keyframes: {
-        pulseLive: {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.45", transform: "scale(0.85)" },
-        },
-      },
-      animation: {
-        "pulse-live": "pulseLive 1.8s ease-in-out infinite",
+        display: ["var(--nui-font-display)", '"Fraunces"', "Georgia", "serif"],
+        sans: ["var(--nui-font-sans)", '"Inter"', "system-ui", "-apple-system", "sans-serif"],
+        mono: ["var(--nui-font-mono)", '"JetBrains Mono"', "ui-monospace", "monospace"],
       },
     },
   },

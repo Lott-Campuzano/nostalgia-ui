@@ -1,0 +1,318 @@
+/* ============================================================================
+   Nostalgia v1 — Tokens Globales Neutros (--nui-* y --pigmento-*),
+   Adaptación sin Media Queries (@container + clamp()) y Accesibilidad.
+   - Sin tokens específicos de apps consumidoras ni presupuestos de radio.
+   - Respeta prefers-reduced-motion, prefers-reduced-transparency y prefers-contrast: more.
+   ============================================================================ */
+
+@layer reset, tokens, surfaces, components, utilities, overrides;
+
+@layer tokens {
+  :root,
+  [data-mode="light"] {
+    color-scheme: light;
+
+    /* Semilla por defecto de Pigmento (Material You Expressive) */
+    --pigmento-accent: #3b5bdb;
+    --pigmento-surface: #fafbff;
+    --pigmento-surface-rgb: 250 251 255;
+    --pigmento-surface-dim: #e5e8f2;
+    --pigmento-surface-dim-rgb: 229 232 242;
+    --pigmento-surface-bright: #ffffff;
+    --pigmento-surface-bright-rgb: 255 255 255;
+    --pigmento-surface-container-lowest: #ffffff;
+    --pigmento-surface-container-lowest-rgb: 255 255 255;
+    --pigmento-surface-container-low: #f3f5fc;
+    --pigmento-surface-container-low-rgb: 243 245 252;
+    --pigmento-surface-container: #eceff8;
+    --pigmento-surface-container-rgb: 236 239 248;
+    --pigmento-surface-container-high: #e4e8f4;
+    --pigmento-surface-container-high-rgb: 228 232 244;
+    --pigmento-surface-container-highest: #dce1ef;
+    --pigmento-surface-container-highest-rgb: 220 225 239;
+    --pigmento-on-surface: #141724;
+    --pigmento-on-surface-rgb: 20 23 36;
+    --pigmento-on-surface-variant: #444a5e;
+    --pigmento-on-surface-variant-rgb: 68 74 94;
+    --pigmento-outline: #6c738a;
+    --pigmento-outline-rgb: 108 115 138;
+    --pigmento-outline-variant: #cfd5e6;
+    --pigmento-outline-variant-rgb: 207 213 230;
+    --pigmento-primary: #3452cf;
+    --pigmento-primary-rgb: 52 82 207;
+    --pigmento-on-primary: #ffffff;
+    --pigmento-on-primary-rgb: 255 255 255;
+    --pigmento-primary-container: #dde4ff;
+    --pigmento-primary-container-rgb: 221 228 255;
+    --pigmento-on-primary-container: #0c1d63;
+    --pigmento-on-primary-container-rgb: 12 29 99;
+    --pigmento-secondary: #5c4b9e;
+    --pigmento-secondary-rgb: 92 75 158;
+    --pigmento-on-secondary: #ffffff;
+    --pigmento-tertiary: #0b6e66;
+    --pigmento-tertiary-rgb: 11 110 102;
+    --pigmento-on-tertiary: #ffffff;
+    --pigmento-error: #b91c1c;
+    --pigmento-error-rgb: 185 28 28;
+    --pigmento-on-error: #ffffff;
+    --pigmento-scrim: rgb(255 255 255 / 0.14);
+
+    /* Contrato neutro --nui-* */
+    --nui-bg: var(--pigmento-surface);
+    --nui-bg-rgb: var(--pigmento-surface-rgb);
+    --nui-surface: var(--pigmento-surface-container-lowest);
+    --nui-surface-rgb: var(--pigmento-surface-container-lowest-rgb);
+    --nui-surface-2: var(--pigmento-surface-container);
+    --nui-surface-2-rgb: var(--pigmento-surface-container-rgb);
+    --nui-surface-3: var(--pigmento-surface-container-high);
+    --nui-surface-3-rgb: var(--pigmento-surface-container-high-rgb);
+    --nui-fg: var(--pigmento-on-surface);
+    --nui-fg-rgb: var(--pigmento-on-surface-rgb);
+    --nui-fg-muted: var(--pigmento-on-surface-variant);
+    --nui-fg-muted-rgb: var(--pigmento-on-surface-variant-rgb);
+    --nui-border: var(--pigmento-outline-variant);
+    --nui-border-rgb: var(--pigmento-outline-variant-rgb);
+    --nui-border-strong: var(--pigmento-outline);
+    --nui-border-strong-rgb: var(--pigmento-outline-rgb);
+    --nui-accent: var(--pigmento-primary);
+    --nui-accent-rgb: var(--pigmento-primary-rgb);
+    --nui-on-accent: var(--pigmento-on-primary);
+    --nui-accent-container: var(--pigmento-primary-container);
+    --nui-on-accent-container: var(--pigmento-on-primary-container);
+    --nui-error: var(--pigmento-error);
+    --nui-error-rgb: var(--pigmento-error-rgb);
+    --nui-success: #147a43;
+    --nui-success-rgb: 20 122 67;
+
+    /* Transparencia, redondeo y densidad adaptativos (sin media queries) */
+    --nui-opacity: 0.94;
+    --nui-blur: 10px;
+    --nui-sat: 1.18;
+    --nui-radius: clamp(0.65rem, 0.5rem + 0.4vw, 1.1rem);
+    --nui-radius-btn: clamp(0.5rem, 0.4rem + 0.25vw, 0.8rem);
+    --nui-radius-media: clamp(0.6rem, 0.45rem + 0.35vw, 1rem);
+    --nui-space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.45rem);
+    --nui-space-sm: clamp(0.5rem, 0.42rem + 0.3vw, 0.8rem);
+    --nui-space-md: clamp(0.85rem, 0.72rem + 0.5vw, 1.35rem);
+    --nui-space-lg: clamp(1.25rem, 1rem + 0.9vw, 2.25rem);
+    --nui-tap-min: 44px;
+
+    /* Tipografía fluida neutra (Serifa sobrescribe --nui-font-*) */
+    --nui-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --nui-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --nui-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --nui-text-display: clamp(1.9rem, 1.3rem + 2.4vw, 3.6rem);
+    --nui-text-title: clamp(1.2rem, 1rem + 0.8vw, 1.85rem);
+    --nui-text-body: clamp(0.92rem, 0.88rem + 0.18vw, 1.04rem);
+    --nui-tracking-display: -0.02em;
+    --nui-tracking-sans: -0.008em;
+
+    --nui-shadow: 0 2px 14px rgb(16 20 38 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.7);
+    --nui-shadow-elevated: 0 16px 40px rgb(16 20 38 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.8);
+    --nui-mode-transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+  }
+
+  [data-mode="dark"] {
+    color-scheme: dark;
+    --pigmento-surface: #0f121b;
+    --pigmento-surface-rgb: 15 18 27;
+    --pigmento-surface-dim: #0b0e16;
+    --pigmento-surface-dim-rgb: 11 14 22;
+    --pigmento-surface-bright: #24293b;
+    --pigmento-surface-bright-rgb: 36 41 59;
+    --pigmento-surface-container-lowest: #090b12;
+    --pigmento-surface-container-lowest-rgb: 9 11 18;
+    --pigmento-surface-container-low: #151926;
+    --pigmento-surface-container-low-rgb: 21 25 38;
+    --pigmento-surface-container: #1b2030;
+    --pigmento-surface-container-rgb: 27 32 48;
+    --pigmento-surface-container-high: #23293d;
+    --pigmento-surface-container-high-rgb: 35 41 61;
+    --pigmento-surface-container-highest: #2c334b;
+    --pigmento-surface-container-highest-rgb: 44 51 75;
+    --pigmento-on-surface: #eef1fb;
+    --pigmento-on-surface-rgb: 238 241 251;
+    --pigmento-on-surface-variant: #b7c0da;
+    --pigmento-on-surface-variant-rgb: 183 192 218;
+    --pigmento-outline: #838da8;
+    --pigmento-outline-rgb: 131 141 168;
+    --pigmento-outline-variant: #31384f;
+    --pigmento-outline-variant-rgb: 49 56 79;
+    --pigmento-primary: #9eb3ff;
+    --pigmento-primary-rgb: 158 179 255;
+    --pigmento-on-primary: #0a143f;
+    --pigmento-on-primary-rgb: 10 20 63;
+    --pigmento-primary-container: #223585;
+    --pigmento-primary-container-rgb: 34 53 133;
+    --pigmento-on-primary-container: #e3e9ff;
+    --pigmento-on-primary-container-rgb: 227 233 255;
+    --pigmento-secondary: #c7b8ff;
+    --pigmento-secondary-rgb: 199 184 255;
+    --pigmento-on-secondary: #1e1248;
+    --pigmento-tertiary: #6ce3d4;
+    --pigmento-tertiary-rgb: 108 227 212;
+    --pigmento-on-tertiary: #032c28;
+    --pigmento-error: #fca5a5;
+    --pigmento-error-rgb: 252 165 165;
+    --pigmento-on-error: #450a0a;
+    --pigmento-scrim: rgb(6 8 14 / 0.24);
+    --nui-success: #4ade80;
+    --nui-success-rgb: 74 222 128;
+    --nui-shadow: 0 6px 24px rgb(0 0 0 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --nui-shadow-elevated: 0 22px 54px rgb(0 0 0 / 0.58), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+}
+
+@layer surfaces {
+  .nui-adaptive-container {
+    container-type: inline-size;
+    container-name: nui-box;
+  }
+
+  .nui-surface {
+    position: relative;
+    background-color: rgb(var(--nui-surface-rgb) / var(--nui-opacity));
+    color: var(--nui-fg);
+    border: 1px solid var(--nui-border);
+    border-radius: var(--nui-radius);
+    box-shadow: var(--nui-shadow);
+    transition: var(--nui-mode-transition);
+  }
+
+  .nui-media {
+    border-radius: var(--nui-radius-media);
+    overflow: hidden;
+  }
+
+  .nui-btn,
+  .nui-input {
+    border-radius: var(--nui-radius-btn);
+    min-height: var(--nui-tap-min);
+    min-width: var(--nui-tap-min);
+  }
+
+  .nui-overlay-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Adaptación automática por contenedor (sin media queries manuales por vista) */
+  @container nui-box (max-width: 420px) {
+    .nui-adaptive-stack {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .nui-adaptive-pad {
+      padding: var(--nui-space-sm);
+    }
+    .nui-adaptive-hide-compact {
+      display: none;
+    }
+  }
+
+  @container nui-box (min-width: 421px) {
+    .nui-adaptive-pad {
+      padding: var(--nui-space-md);
+    }
+  }
+}
+
+@layer components {
+  /* Contrato universal de 8 estados */
+  :focus-visible,
+  [data-state="focus-visible"] {
+    outline: 2.5px solid var(--nui-accent);
+    outline-offset: 2px;
+  }
+
+  :disabled,
+  [aria-disabled="true"],
+  [data-state="disabled"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  [data-state="loading"],
+  [aria-busy="true"] {
+    cursor: progress;
+  }
+
+  [data-state="error"],
+  [aria-invalid="true"] {
+    border-color: var(--nui-error) !important;
+    box-shadow: 0 0 0 2px rgb(var(--nui-error-rgb) / 0.22);
+  }
+
+  [data-state="empty"] {
+    border-style: dashed;
+    color: var(--nui-fg-muted);
+    text-align: center;
+  }
+}
+
+@keyframes nui-particles-drift {
+  from { background-position: 0 0, 20px 10px, 0 0, 10px 20px; }
+  to { background-position: 96px 48px, -64px 72px, 48px -48px, 80px 80px; }
+}
+
+@keyframes nui-particles-rise {
+  from { background-position: 0 120px, 30px 160px, 12px 90px; }
+  to { background-position: 18px -120px, -16px -160px, 24px -90px; }
+}
+
+@keyframes nui-particles-fall {
+  from { background-position: 0 -120px, 24px -160px, -12px -90px, 0 0; }
+  to { background-position: 40px 120px, -20px 160px, 30px 90px, 20px 120px; }
+}
+
+@layer overrides {
+  /* Toggle global de Bajo consumo / Sin efectos ópticos */
+  [data-nostalgia-low-power="true"] {
+    --nui-opacity: 0.99;
+    --nui-blur: 0px;
+  }
+
+  [data-nostalgia-low-power="true"] .nui-overlay-layer,
+  [data-nostalgia-low-power="true"] .nui-bokeh-layer {
+    opacity: 0 !important;
+    animation: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --nui-opacity: 0.99 !important;
+      --nui-blur: 0px !important;
+    }
+    .nui-surface {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --nui-opacity: 1 !important;
+      --nui-blur: 0px !important;
+    }
+    .nui-surface {
+      border-width: 2px;
+      border-color: var(--nui-border-strong);
+    }
+  }
+}

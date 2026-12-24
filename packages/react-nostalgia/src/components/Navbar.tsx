@@ -1,8 +1,17 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { audaz, useReducedMotion } from "../audaz/index.tsx";
-import { resolveComponentState, type StatefulProps } from "../types.ts";
+import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  CapabilityOverlays,
+  splitCapabilityProps,
+  useResolvedCapabilities,
+} from "../capabilities/CapabilitySurface.tsx";
+import {
+  resolveComponentState,
+  type NostalgiaCapabilityProps,
+  type StatefulProps,
+} from "../types.ts";
 
 export interface NavbarLink {
   href: string;
@@ -10,61 +19,91 @@ export interface NavbarLink {
   active?: boolean;
 }
 
-export interface NavbarProps extends StatefulProps {
+export interface NavbarProps extends StatefulProps, NostalgiaCapabilityProps {
   brand: ReactNode;
   links: NavbarLink[];
   actions?: ReactNode;
+  ariaLabel?: string;
   className?: string;
 }
 
-export function Navbar({
-  brand,
-  links,
-  actions,
-  className = "",
-  ...stateful
-}: NavbarProps) {
-  const reduced = useReducedMotion();
-  const state = resolveComponentState(stateful);
+export function Navbar(props: NavbarProps) {
+  const { caps, rest } = splitCapabilityProps(props);
+  const {
+    brand,
+    links,
+    actions,
+    ariaLabel = "Navegación principal",
+    className = "",
+    state: explicitState,
+    loading,
+    error,
+    disabled,
+    empty,
+    emptyLabel: _emptyLabel,
+  } = rest;
+
+  const ref = useRef<HTMLElement | null>(null);
+  const resolved = useResolvedCapabilities(caps, ref);
+  const reduced = Boolean(useReducedMotion() || resolved.effectiveReducedMotion);
+  const state = resolveComponentState({ state: explicitState, loading, error, disabled, empty });
 
   return (
     <header
+      ref={ref}
       data-component="navbar"
       data-state={state}
-      className={`ns-navbar sticky top-0 z-50 border-b ${className}`}
+      aria-busy={state === "loading" || undefined}
+      onPointerMove={resolved.onPointerMoveVelocity}
+      onPointerLeave={resolved.onPointerLeaveVelocity}
+      className={`nui-adaptive-container nui-surface sticky top-0 z-50 border-b ${className}`}
       style={{
-        backgroundColor: "rgb(var(--surface-rgb) / var(--ui-opacity, 0.92))",
-        backdropFilter: "blur(var(--ui-blur, 10px)) saturate(var(--ui-sat, 1.15))",
-        WebkitBackdropFilter: "blur(var(--ui-blur, 10px)) saturate(var(--ui-sat, 1.15))",
+        backgroundColor: "rgb(var(--nui-surface-rgb) / var(--nui-opacity, 0.94))",
+        backdropFilter: resolved.effectiveLowPower ? "none" : "blur(var(--nui-blur, 10px)) saturate(var(--nui-sat, 1.18))",
+        WebkitBackdropFilter: resolved.effectiveLowPower ? "none" : "blur(var(--nui-blur, 10px)) saturate(var(--nui-sat, 1.18))",
+        borderRadius: 0,
+        ...resolved.wrapperStyle,
       }}
+      {...resolved.dataAttrs}
     >
+      <CapabilityOverlays resolved={resolved} />
       <div
         data-slot="inner"
-        className="mx-auto flex min-h-14 max-w-5xl items-center justify-between gap-3 px-4"
+        className="relative z-10 mx-auto flex min-h-14 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5"
       >
-        <div data-slot="brand" className="inline-flex items-center gap-2 font-display text-lg font-bold text-paper">
+        <div
+          data-slot="brand"
+          className="inline-flex min-h-[44px] items-center gap-2 font-display text-lg font-bold text-[var(--nui-fg)]"
+        >
           {brand}
         </div>
-        <nav data-slot="links" aria-label="Navegación principal" className="flex items-center gap-1 overflow-x-auto">
+        <nav
+          data-slot="links"
+          aria-label={ariaLabel}
+          className="flex items-center gap-1 overflow-x-auto"
+        >
           {links.map((item) => (
-            <audaz.a
+            <motion.a
               key={item.href}
               href={item.href}
               aria-current={item.active ? "page" : undefined}
               whileHover={reduced ? undefined : { y: -1 }}
-              className="ns-interactive relative whitespace-nowrap px-2.5 py-1.5 text-sm font-medium"
+              transition={resolved.spring}
+              className="nui-btn inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-sm font-medium"
               style={{
-                borderRadius: "var(--ui-radius-btn, 8px)",
-                color: item.active ? "var(--signal)" : "var(--muted)",
+                color: item.active ? "var(--nui-accent)" : "var(--nui-fg-muted)",
+                backgroundColor: item.active ? "var(--nui-accent-container)" : "transparent",
               }}
             >
               {item.label}
-            </audaz.a>
+            </motion.a>
           ))}
         </nav>
-        <div data-slot="actions" className="flex items-center gap-2">
-          {actions}
-        </div>
+        {actions ? (
+          <div data-slot="actions" className="flex items-center gap-2">
+            {actions}
+          </div>
+        ) : null}
       </div>
     </header>
   );

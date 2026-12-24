@@ -1,28 +1,21 @@
 ---
 name: material-design-3-ui
-description: Sistema Google Material Design 3 y Material You Expressive adaptado a los presets `material-you-expressive` y `android-16` de Nostalgia UI.
+description: Principios de Google Material Design 3 y Material You Expressive absorbidos nativamente en Pigmento (Nostalgia v1) para derivar modos claro y oscuro reactivos desde uno o varios colores acentuados.
 source: https://github.com/skydashnet/material-design-3-ui-skill
-category: Core Design & Presets
-adapted_for: nostalgia-ui
-version: 3.1.0
+category: Core Design & Color Engine
+adapted_for: nostalgia
+version: 1.0.0
 ---
 
-# material-design-3-ui (Adaptado para Nostalgia UI)
+# material-design-3-ui (Absorbido en Pigmento · Nostalgia v1)
 
-> **Origen y crédito:** [https://github.com/skydashnet/material-design-3-ui-skill](https://github.com/skydashnet/material-design-3-ui-skill) · Categoría: **Core Design & Presets**
+> **Referencia oficial:** [https://m3.material.io/](https://m3.material.io/) · Skill origen: [`skydashnet/material-design-3-ui-skill`](https://github.com/skydashnet/material-design-3-ui-skill)
 
-## Propósito en Nostalgia UI
+## Integración en Nostalgia v1
 
-Sistema Google Material Design 3 y Material You Expressive adaptado a los presets `material-you-expressive` y `android-16` de Nostalgia UI.
+En **Nostalgia v1**, Material You Expressive no es un preset estático ni un tema fijo: vive dentro del motor **Pigmento** (`engines/pigmento/material-expressive.ts`) para generar de forma reactiva modos **claro** y **oscuro** desde uno o varios colores acentuados (`--pigmento-accent` / semillas múltiples):
 
-## Reglas aplicadas en el repositorio
-
-1. Aplica jerarquía semántica: `surface -> surface2 -> surface3 -> signal / onSignal` en lugar de colores literales dispersos.
-2. Usa formas orgánicas (`pill`) y contenedores tonales expresivos solo donde refuercen jerarquía, sin sobrecargar formularios ni tablas.
-3. Garantiza tamaños de objetivo táctil >= 40px, foco visible y contraste WCAG AA >= 4.5:1 en modo claro y oscuro.
-
-## Archivos vinculados en Nostalgia UI
-
-- `src/tokens.ts` — Definición de paletas verificadas WCAG AA y tipografías Google Fonts.
-- `styles/nostalgia-ui.css` — Reglas visuales por atributo `data-theme="[id-del-tema]"` y `data-mode="light" | "dark"`.
-- `src/primitives.tsx` / `src/awwwards-motion.tsx` — Primitivas táctiles y coreografía de movimiento.
+1. **Roles semánticos completos:** `primary`, `secondary`, `tertiary`, `error`, sus `*Container` y pares `on*`, más la escalera tonal de superficies (`surface`, `surfaceDim`, `surfaceBright`, `surfaceContainerLowest..Highest`, `onSurface`, `onSurfaceVariant`, `outline`, `outlineVariant`, `inverse*`).
+2. **Contención expresiva:** las superficies de lectura mantienen croma neutro-variante contenido mientras el énfasis se concentra en acciones primarias y contenedores seleccionados.
+3. **Escala OKLCH de 12 pasos + 5 acentos complementarios:** combinados con validación dual **WCAG 2.1 AA (`>= 4.5:1`)** y **APCA (`|Lc| >= 60` / `>= 75`)**, recorte de gamut sRGB y nivel reforzado automático ante `prefers-contrast: more`.
+4. **Adaptación sin media queries y accesibilidad:** objetivos táctiles `>= 44px`, foco visible, estados que nunca dependen solo del color y respeto estricto a `prefers-reduced-motion` y `prefers-reduced-transparency`.

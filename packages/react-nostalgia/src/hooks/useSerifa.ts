@@ -1,75 +1,59 @@
 "use client";
 
 /**
- * useSerifa — Hook de React para el selector Serifa:
- * máximo 3 tipografías por paleta, 3 kits de 3 fuentes + enlaces de búsqueda y
- * 30 presets de tipografía cruzada (`data-font-preset` independiente de `data-theme`).
+ * useSerifa — Hook de React para el grafo de compatibilidad tipográfica desde 1 semilla
+ * y el contrato desacoplado `data-font-preset` (máx. 3 familias, cero Helvetica).
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  applyCrossFontPreset,
+  applySerifaPreset,
   generateSerifaKits,
-  resetCrossFontPreset,
-  resolveCrossTypography,
-  TYPOGRAPHY_PRESETS,
-  type SerifaFontKit,
+  NEUTRAL_FONT_PRESETS,
+  resetSerifaPreset,
+  resolveFontPreset,
+  SERIFA_FONT_GRAPH,
+  type NeutralFontPresetId,
   type SerifaMood,
-} from "@lott-campuzano/nostalgia-ui/selectors/serifa";
-import type { CanonicalPresetId, FontPresetId } from "@lott-campuzano/nostalgia-ui/typography-presets";
+} from "../../../../selectors/serifa/index.ts";
 
 export interface UseSerifaOptions {
-  activeThemeId: CanonicalPresetId;
-  initialFontPreset?: FontPresetId;
+  initialSeedOrPreset?: NeutralFontPresetId;
   mood?: SerifaMood;
   applyToDocument?: boolean;
 }
 
 export function useSerifa({
-  activeThemeId,
-  initialFontPreset = "theme-default",
+  initialSeedOrPreset = "editorial",
   mood = "editorial",
   applyToDocument = true,
-}: UseSerifaOptions) {
-  const [fontPresetId, setFontPresetId] = useState<FontPresetId>(initialFontPreset);
-  const [activeKit, setActiveKit] = useState<SerifaFontKit | null>(null);
-
-  const kits = useMemo(() => generateSerifaKits(mood), [mood]);
+}: UseSerifaOptions = {}) {
+  const [seedOrPreset, setSeedOrPreset] = useState<NeutralFontPresetId>(initialSeedOrPreset);
 
   const resolved = useMemo(
-    () => resolveCrossTypography(fontPresetId, activeThemeId, activeKit),
-    [fontPresetId, activeThemeId, activeKit],
+    () => resolveFontPreset(seedOrPreset, { mood }),
+    [seedOrPreset, mood],
   );
+  const kits = useMemo(() => generateSerifaKits(mood), [mood]);
 
   useEffect(() => {
     if (!applyToDocument || typeof document === "undefined") return;
-    applyCrossFontPreset(document.documentElement, fontPresetId, activeThemeId, activeKit);
-  }, [applyToDocument, fontPresetId, activeThemeId, activeKit]);
-
-  const selectFontPreset = useCallback((next: FontPresetId) => {
-    setActiveKit(null);
-    setFontPresetId(next);
-  }, []);
-
-  const selectKit = useCallback((kit: SerifaFontKit) => {
-    setActiveKit(kit);
-  }, []);
+    applySerifaPreset(document.documentElement, seedOrPreset, { mood });
+  }, [applyToDocument, seedOrPreset, mood]);
 
   const resetTypography = useCallback(() => {
-    setActiveKit(null);
-    setFontPresetId("theme-default");
+    setSeedOrPreset("editorial");
     if (applyToDocument && typeof document !== "undefined") {
-      resetCrossFontPreset(document.documentElement, activeThemeId);
+      resetSerifaPreset(document.documentElement);
     }
-  }, [applyToDocument, activeThemeId]);
+  }, [applyToDocument]);
 
   return {
-    fontPresetId,
-    activeKit,
+    seedOrPreset,
+    setSeedOrPreset,
     resolved,
     kits,
-    presets: TYPOGRAPHY_PRESETS,
-    selectFontPreset,
-    selectKit,
+    presets: NEUTRAL_FONT_PRESETS,
+    fontGraph: SERIFA_FONT_GRAPH,
     resetTypography,
   };
 }

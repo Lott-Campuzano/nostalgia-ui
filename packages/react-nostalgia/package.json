@@ -1,9 +1,9 @@
 {
-  "name": "@lott-campuzano/react-nostalgia",
-  "version": "0.0.0",
-  "description": "Implementación en React de Nostalgia UI: hooks (useFractal, useBokeh, usePigmento, useSerifa, useAudaz), 13 componentes con slots anatómicos por [data-theme], 8 estados completos y motor de animaciones propio Audaz (reemplazo de Framer Motion, licencia MIT).",
+  "name": "@nostalgia/react",
+  "version": "1.0.0",
+  "description": "Implementación React first-class de Nostalgia v1: 13 componentes compartidos con todas las capacidades ópticas/cromáticas/tipográficas, 8 componentes propietarios de estudio y hooks sobre motion, Pigmento (Material You Expressive), Serifa, Liquid Glass y Bokeh.",
   "license": "MIT",
-  "author": "Lott-Campuzano",
+  "author": "Lott Campuzano",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
@@ -12,12 +12,14 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./audaz": "./src/audaz/index.tsx",
+    "./components": "./src/components/index.ts",
+    "./studio": "./src/studio/index.ts",
     "./hooks": "./src/hooks/index.ts",
-    "./components": "./src/components/index.ts"
+    "./capabilities": "./src/capabilities/index.ts"
   },
   "peerDependencies": {
-    "@lott-campuzano/nostalgia-ui": "*",
+    "nostalgia": "^1.0.0",
+    "motion": "^12.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },

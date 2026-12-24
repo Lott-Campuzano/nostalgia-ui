@@ -1,179 +1,66 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "project": "nostalgia-ui",
-  "policy": "Trazabilidad abierta de referencias, forks y sistemas estudiados. Sin herencia de numeración de versión desde proyectos consumidores.",
-  "auditedAt": "2026-12-18",
+  "project": "nostalgia",
+  "repository": "https://github.com/Lott-Campuzano/nostalgia-ui",
+  "version": "1.0.0",
+  "policy": "Nostalgia v1 es un proyecto independiente bajo licencia MIT. Registra referencias oficiales, librerías peer y recursos CC0 sin clonar motores de terceros.",
+  "auditedAt": "2026-12-24",
   "entries": [
-    {
-      "id": "bootstrap",
-      "name": "Bootstrap",
-      "category": "framework-ui",
-      "repository": "https://github.com/twbs/bootstrap",
-      "docs": "https://getbootstrap.com/docs/",
-      "license": "MIT",
-      "usage": "Referencia de anatomía de componentes (navbar, drawer/offcanvas, modal, cards, forms, badges, lists) y matriz de paridad de estados.",
-      "integratedInto": ["docs/components/matrix-bs-tw-ng.md", "nostalgia-css"]
-    },
     {
       "id": "tailwindcss",
       "name": "Tailwind CSS",
-      "author": "Tailwind Labs Inc.",
-      "category": "utility-css-engine",
-      "repository": "https://github.com/tailwindlabs/tailwindcss",
+      "license": "MIT",
       "docs": "https://tailwindcss.com/docs",
-      "license": "MIT",
-      "usage": "Proyecto base replicado íntegramente dentro de Nostalgia UI (Nostalgia Tailwind Engine) para eliminar la dependencia externa de `tailwindcss`: incluye Preflight, escalas completas de colores/espaciado/tipografía/layout/grid/efectos/transformaciones más tokens semánticos Nostalgia, compilador JIT de utilidades, variantes responsivas/estado/container/dark, valores arbitrarios, `@apply`, directivas `@tailwind`/`@nostalgia`, plugin de PostCSS 8, CLI `nostalgia-tw` y runtime JIT de navegador en `nostalgia-css`.",
-      "integratedInto": [
-        "engines/tailwind/index.ts",
-        "engines/tailwind/theme.ts",
-        "engines/tailwind/compiler.ts",
-        "engines/tailwind/preflight.css",
-        "engines/tailwind/scanner.ts",
-        "engines/tailwind/postcss-plugin.mjs",
-        "engines/tailwind/cli.ts",
-        "packages/nostalgia-css/src/tailwind/index.js",
-        "tailwind.preset.ts",
-        "src/tokens/base.css",
-        "docs/components/matrix-bs-tw-ng.md"
-      ]
+      "usage": "Integración mediante preset ligero (`tailwind.preset.ts`) mapeado a `--nui-*` y `--pigmento-*`."
     },
     {
-      "id": "angular-material",
-      "name": "Angular / Angular Material & CDK",
-      "category": "framework-ui",
-      "repository": "https://github.com/angular/components",
-      "docs": "https://material.angular.io/",
+      "id": "motion",
+      "name": "Motion (Framer Motion)",
       "license": "MIT",
-      "usage": "Contratos estrictos de accesibilidad ARIA (overlays, focus trap, Escape, estados disabled/loading/error) y separación de primitivos CDK.",
-      "integratedInto": ["docs/components/matrix-bs-tw-ng.md", "react-nostalgia"]
+      "docs": "https://motion.dev/",
+      "usage": "Dependencia peer para resortes, transiciones y gestos en React + wrapper delgado de velocity motion blur (`src/motion/index.ts`)."
     },
     {
-      "id": "leonardo",
-      "name": "Adobe Leonardo",
-      "category": "color-engine",
-      "repository": "https://github.com/adobe/leonardo",
-      "docs": "https://leonardocolor.io/",
+      "id": "liquid-glass",
+      "name": "Liquid Glass (liquidglass.dev)",
+      "license": "MIT",
+      "docs": "https://liquidglass.dev/",
+      "usage": "Motor SVG feDisplacementMap integrado (`src/liquid-glass.js`) envuelto con el catálogo editable de 24 acabados (`src/glass/`)."
+    },
+    {
+      "id": "material-design-3",
+      "name": "Material Design 3 / Material You Expressive",
       "license": "Apache-2.0",
-      "usage": "Generación adaptativa de colores orientada a objetivos de contraste WCAG y APCA según luminosidad del fondo.",
-      "integratedInto": ["engines/pigmento/contrast-wcag-apca.ts", "engines/pigmento/scales.ts"]
-    },
-    {
-      "id": "material-theme-builder",
-      "name": "Material Theme Builder / Material Color Utilities",
-      "category": "color-engine",
-      "repository": "https://github.com/material-foundation/material-color-utilities",
       "docs": "https://m3.material.io/styles/color/system/overview",
-      "license": "Apache-2.0",
-      "usage": "Roles semánticos superficie/acento/on-accent y adaptación automática claro/oscuro sin romper contraste.",
-      "integratedInto": ["engines/pigmento/theme-bridge.ts", "src/presets/catalog.ts"]
-    },
-    {
-      "id": "colorjourney",
-      "name": "ColorJourney",
-      "category": "color-engine",
-      "repository": "https://github.com/hchiam/colorjourney",
-      "docs": "https://github.com/hchiam/colorjourney#readme",
-      "license": "MIT",
-      "usage": "Interpolación perceptual uniforme de trayectorias cromáticas para escalas y acentos.",
-      "integratedInto": ["engines/pigmento/scales.ts"]
+      "usage": "Sistema semántico de superficies, contenedores y énfasis reactivo al color acentuado integrado en `engines/pigmento/material-expressive.ts`."
     },
     {
       "id": "radix-colors",
       "name": "Radix Colors",
-      "category": "color-engine",
-      "repository": "https://github.com/radix-ui/colors",
-      "docs": "https://www.radix-ui.com/colors",
       "license": "MIT",
-      "usage": "Arquitectura funcional de 12 pasos (app-bg, subtle-bg, ui-bg, borders, solid accent, low/high-contrast text) en Claro y Oscuro.",
-      "integratedInto": ["engines/pigmento/scales.ts"]
+      "docs": "https://www.radix-ui.com/colors",
+      "usage": "Arquitectura de escala funcional de 12 pasos claro/oscuro en Pigmento."
+    },
+    {
+      "id": "leonardo",
+      "name": "Adobe Leonardo",
+      "license": "Apache-2.0",
+      "docs": "https://leonardocolor.io/",
+      "usage": "Generación adaptativa dirigida a objetivos cuantitativos WCAG 2.1 AA y APCA en Pigmento."
     },
     {
       "id": "oklch",
-      "name": "OKLCH Color Picker (Evil Martians)",
-      "category": "palette-reference",
-      "repository": "https://github.com/evilmartians/oklch-picker",
+      "name": "OKLab / OKLCH",
+      "license": "MIT",
       "docs": "https://oklch.com/",
-      "license": "MIT",
-      "usage": "Espacio perceptual OKLab/OKLCH con recorte seguro a gamut sRGB para ajustar luminosidad sin deriva de matiz.",
-      "integratedInto": ["engines/pigmento/scales.ts", "engines/pigmento/contrast-wcag-apca.ts"]
+      "usage": "Espacio perceptual y recorte binario a gamut sRGB en `engines/pigmento/scales.ts`."
     },
     {
-      "id": "realtime-colors",
-      "name": "Realtime Colors",
-      "category": "palette-reference",
-      "repository": "https://github.com/juxtopposed/realtimecolors",
-      "docs": "https://www.realtimecolors.com/",
-      "license": "MIT",
-      "usage": "Validación práctica de jerarquía visual fondo/superficie/texto/acento en vivo.",
-      "integratedInto": ["engines/pigmento/theme-bridge.ts", "nostalgia-css/docs/index.html"]
-    },
-    {
-      "id": "catppuccin-palette",
-      "name": "Catppuccin Palette",
-      "category": "palette-reference",
-      "repository": "https://github.com/catppuccin/palette",
-      "docs": "https://catppuccin.com/palette",
-      "license": "MIT",
-      "usage": "Paleta Latte (claro) y Mocha (oscuro) calibrada en el preset 15 GNOME / Catppuccin (Zitacuaro).",
-      "integratedInto": ["src/presets/catalog.ts"]
-    },
-    {
-      "id": "fontjoy",
-      "name": "Fontjoy",
-      "category": "typography-reference",
-      "repository": "https://github.com/Jack000/fontjoy",
-      "docs": "https://fontjoy.com/",
-      "license": "MIT",
-      "usage": "Heurísticas de contraste y afinidad tipográfica para generar kits de 3 fuentes en Serifa.",
-      "integratedInto": ["selectors/serifa/kits.ts", "selectors/serifa/search-links.ts"]
-    },
-    {
-      "id": "typescale",
-      "name": "Typescale",
-      "category": "typography-reference",
-      "docs": "https://typescale.com/",
-      "license": "Reference-Web",
-      "usage": "Escalas tipográficas modulares fluidas aplicadas en tokens base y enlaces de Serifa.",
-      "integratedInto": ["src/tokens/base.css", "selectors/serifa/search-links.ts"]
-    },
-    {
-      "id": "typewolf",
-      "name": "Typewolf",
-      "category": "typography-reference",
-      "docs": "https://www.typewolf.com/",
-      "license": "Reference-Web",
-      "usage": "Curación editorial y enlaces de búsqueda para alternativas open source libres de Helvetica.",
-      "integratedInto": ["selectors/serifa/search-links.ts", "src/presets/typography-presets.ts"]
-    },
-    {
-      "id": "component-gallery",
-      "name": "The Component Gallery",
-      "category": "ux-taxonomy",
-      "repository": "https://github.com/inbn/component-gallery",
-      "docs": "https://component.gallery/",
-      "license": "MIT",
-      "usage": "Taxonomía estándar de nombres, anatomía y variantes de componentes en React y CSS vanilla.",
-      "integratedInto": ["docs/components/matrix-bs-tw-ng.md", "react-nostalgia", "nostalgia-css"]
-    },
-    {
-      "id": "laws-of-ux",
-      "name": "Laws of UX",
-      "category": "ux-taxonomy",
-      "repository": "https://github.com/jonyablonski/laws-of-ux",
-      "docs": "https://lawsofux.com/",
-      "license": "CC-BY-NC-4.0 (editorial reference only; no assets copied)",
-      "usage": "Principios cognitivos (Ley de Fitts >= 44px, Ley de Hick en pestañas de categorías, Ley de Jakob y Proximidad).",
-      "integratedInto": ["docs/guides/human-skills-parity.md", "src/tokens/base.css"]
-    },
-    {
-      "id": "framer-motion",
-      "name": "Framer Motion (Motion)",
-      "category": "animation-engine",
-      "repository": "https://github.com/motiondivision/motion",
-      "docs": "https://motion.dev/",
-      "license": "MIT",
-      "usage": "Proyecto base de arquitectura, física de resortes, valores reactivos, gestos, arrastre, FLIP layout y presencia sobre el cual se construyó Audaz (reemplazo propio sin dependencias para React y HTML/CSS/JS vanilla).",
-      "integratedInto": ["engines/audaz/index.ts", "packages/react-nostalgia/src/audaz/index.tsx", "packages/nostalgia-css/src/audaz/index.js"]
+      "id": "cc0-pbr-sources",
+      "name": "Poly Haven · ambientCG · TextureCan",
+      "license": "CC0-1.0",
+      "docs": "https://polyhaven.com/textures",
+      "usage": "Fuentes CC0 recomendadas para mapas PBR WebP/AVIF en `materialSurface`."
     }
   ]
 }
