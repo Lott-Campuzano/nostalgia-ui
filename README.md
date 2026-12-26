@@ -1,20 +1,37 @@
+<div align="center">
+
 # Nostalgia (`v1.0`)
 
-**Escribe una vez, disfruta en cualquier parte.**
+**Write once, enjoy anywhere.**  
+An adaptive React & CSS design system with OKLCH Pigmento color synthesis, Serifa typography graphs, 24 Liquid Glass optical finishes, and Bokeh lens layers — with zero manual per-view media queries.
 
-Sitio oficial: [lott-campuzano.github.io/nostalgia-ui](https://lott-campuzano.github.io/nostalgia-ui/) · [Playground](https://lott-campuzano.github.io/nostalgia-ui/playground/) · [13 Componentes](https://lott-campuzano.github.io/nostalgia-ui/componentes/) · [Demos](https://lott-campuzano.github.io/nostalgia-ui/demos/) · [Documentación](https://lott-campuzano.github.io/nostalgia-ui/documentacion/)
+[![Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-0ea5e9?style=flat-square&logo=githubpages&logoColor=white)](https://lott-campuzano.github.io/nostalgia-ui/)
+[![Playground](https://img.shields.io/badge/Interactive-Playground-7c3aed?style=flat-square)](https://lott-campuzano.github.io/nostalgia-ui/playground/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-React%20%2B%20CSS-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Accessibility](https://img.shields.io/badge/Contrast-WCAG%20AA%20%2B%20APCA-16a34a?style=flat-square)](docs/accessibility-and-aria.md)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-**Nostalgia** (evolución de `nostalgia-ui` sobre `Lott-Campuzano/nostalgia-ui`) es un sistema de diseño y librería de componentes para **React** cuyos componentes y efectos ópticos o físicos se adaptan solos al contenedor, la densidad, el redondeo, la transparencia y la capacidad de cada pantalla sin escribir media queries manuales por vista.
+[Official Site](https://lott-campuzano.github.io/nostalgia-ui/) · [Playground](https://lott-campuzano.github.io/nostalgia-ui/playground/) · [13 Components](https://lott-campuzano.github.io/nostalgia-ui/componentes/) · [Demos](https://lott-campuzano.github.io/nostalgia-ui/demos/) · [Docs](https://lott-campuzano.github.io/nostalgia-ui/documentacion/)
+
+**English** · [Español](docs/README.es.md)
+
+</div>
 
 ---
 
-## Instalación rápida
+## Overview
+
+**Nostalgia** (the v1 evolution of `nostalgia-ui`) is a design system and component library for **React** and **vanilla HTML/CSS** whose components and optical/physical effects adapt automatically to container size, density, corner radius, translucency, and device capability — without writing manual media queries per screen.
+
+## Quick Install
+
+Install via [Wrench](https://github.com/Lott-Campuzano/wrench):
 
 ```bash
 wrench install nostalgia --stack react
 ```
 
-Para HTML/CSS/JS puro, importa solo tokens, `data-font-preset` y clases base sin duplicar lógica:
+For vanilla HTML/CSS/JS, import only design tokens, `data-font-preset`, and base utility classes with zero duplicated logic:
 
 ```css
 @import "nostalgia/css";
@@ -22,46 +39,46 @@ Para HTML/CSS/JS puro, importa solo tokens, `data-font-preset` y clases base sin
 
 ---
 
-## Exports limpios de v1
+## Clean v1 Exports
 
-| Export | Contenido |
-|---|---|
-| `nostalgia` | Núcleo agnóstico: Pigmento, Serifa, Liquid Glass (24 acabados), Bokeh, helpers (`bakedLight`, `materialSurface`, `particleSheet`) y `motion` wrapper |
-| `nostalgia/react` | `NostalgiaProvider`, los **13 componentes compartidos** con todas las capacidades y los **8 componentes propietarios** de estudio |
-| `nostalgia/css` | Tokens `--nui-*` / `--pigmento-*`, adaptación sin media queries, `data-font-preset` y clases base |
-| `nostalgia/pigmento` | Material You Expressive en OKLCH: 1..5 acentos → modos claro/oscuro reactivos, 12 pasos, 5 acentos y auditoría WCAG 2.1 AA + APCA |
-| `nostalgia/serifa` | Grafo de compatibilidad desde 1 fuente semilla (máx. 3 familias, cero Helvetica) y `data-font-preset` neutro |
-| `nostalgia/bokeh` | Capa de enfoque y desenfoque de lente (profundidad, apertura, *tilt-shift*, fondo, foco por cursor, discos de apertura; sin *motion blur*) |
-| `nostalgia/glass` | Liquid Glass (`liquidglass.dev`) + catálogo editable de **24 acabados** con *opt-in* y *fallback* CSS |
-| `nostalgia/helpers` | `bakedLight`, `materialSurface` y `particleSheet` |
-| `nostalgia/motion` | Resortes y *velocity motion blur* sobre [`motion`](https://motion.dev/) |
-
----
-
-## Los 13 componentes compartidos y 8 componentes de estudio
-
-- **13 compartidos:** `Navbar`, `PlayerBar`, `SurfaceCard`, `Drawer`, `Modal`, `Media`, `Avatar`, `Embed`, `Button`, `Input`, `Slider`, `Badge`, `List` — todos aceptan props tipadas de Pigmento, Serifa, `motion`, Liquid Glass, Bokeh, `bakedLight`, `materialSurface`, `particleSheet` y `lowPower` con contratos ARIA intactos.
-- **8 de estudio:** `<NostalgiaStage />`, `<PigmentoStudio />`, `<SerifaResolver />`, `<GlassPresetMatrix />`, `<LensRig />`, `<LightRig />`, `<MaterialSwatch />`, `<ParticleLayer />`.
+| Export | Contents |
+| --- | --- |
+| `nostalgia` | Framework-agnostic core: Pigmento, Serifa, Liquid Glass (24 finishes), Bokeh, optical helpers (`bakedLight`, `materialSurface`, `particleSheet`), and `motion` wrapper |
+| `nostalgia/react` | `NostalgiaProvider`, **13 shared components** with full optical/motion capabilities, and **8 studio components** |
+| `nostalgia/css` | `--nui-*` / `--pigmento-*` design tokens, media-query-free adaptation, `data-font-preset`, and base classes |
+| `nostalgia/pigmento` | Material You Expressive in OKLCH: 1–5 seed accents → reactive light/dark modes, 12 tonal steps, 5 accents, and dual WCAG 2.1 AA + APCA contrast auditing |
+| `nostalgia/serifa` | Typography compatibility graph generated from 1 seed font (max 3 families, zero Helvetica) + neutral `data-font-preset` |
+| `nostalgia/bokeh` | Optical lens focus/defocus layer (depth, aperture, tilt-shift, backdrop, cursor focus, aperture discs; no motion blur) |
+| `nostalgia/glass` | Liquid Glass (`liquidglass.dev`) + editable catalog of **24 optical finishes** with opt-in refraction and CSS fallbacks |
+| `nostalgia/helpers` | `bakedLight`, `materialSurface`, and `particleSheet` |
+| `nostalgia/motion` | Springs and velocity motion blur built on [`motion`](https://motion.dev/) |
 
 ---
 
-## Documentación técnica
+## Component Suite
 
-- [Arquitectura (`docs/architecture.md`)](./docs/architecture.md)
-- [Tokens, Pigmento y Presets (`docs/tokens-and-presets.md`)](./docs/tokens-and-presets.md)
-- [Óptica y Helpers (`docs/optics-and-helpers.md`)](./docs/optics-and-helpers.md)
-- [Accesibilidad y ARIA (`docs/accessibility-and-aria.md`)](./docs/accessibility-and-aria.md)
-- [Atribuciones y licencias (`docs/CREDITOS-Y-RECURSOS.md`)](./docs/CREDITOS-Y-RECURSOS.md)
+- **13 Shared Components:** `Navbar`, `PlayerBar`, `SurfaceCard`, `Drawer`, `Modal`, `Media`, `Avatar`, `Embed`, `Button`, `Input`, `Slider`, `Badge`, `List` — all accept typed props for Pigmento, Serifa, `motion`, Liquid Glass, Bokeh, `bakedLight`, `materialSurface`, `particleSheet`, and `lowPower` with intact ARIA contracts.
+- **8 Studio Components:** `<NostalgiaStage />`, `<PigmentoStudio />`, `<SerifaResolver />`, `<GlassPresetMatrix />`, `<LensRig />`, `<LightRig />`, `<MaterialSwatch />`, `<ParticleLayer />`.
 
 ---
 
-## Build y pruebas
+## Technical Documentation
+
+- [Architecture (`docs/architecture.md`)](./docs/architecture.md)
+- [Tokens, Pigmento & Presets (`docs/tokens-and-presets.md`)](./docs/tokens-and-presets.md)
+- [Optics & Helpers (`docs/optics-and-helpers.md`)](./docs/optics-and-helpers.md)
+- [Accessibility & ARIA (`docs/accessibility-and-aria.md`)](./docs/accessibility-and-aria.md)
+- [Credits & Attributions (`docs/CREDITOS-Y-RECURSOS.md`)](./docs/CREDITOS-Y-RECURSOS.md)
+
+---
+
+## Build & Test
 
 ```bash
 npm run build
 npm test
 ```
 
-## Licencia
+## License
 
-© 2026 Lott Campuzano — Nostalgia · Licencia **MIT**.
+© 2026 [Lott Campuzano](https://github.com/Lott-Campuzano) — Released under the **MIT** License.
