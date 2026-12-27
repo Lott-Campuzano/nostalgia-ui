@@ -131,6 +131,7 @@ export function mountGlobalShell(page, prefix) {
     { id: "demos", href: `${prefix}demos/`, label: "Demos" },
     { id: "documentacion", href: `${prefix}documentacion/`, label: "Documentación" },
     { id: "atribuciones", href: `${prefix}atribuciones/`, label: "Atribuciones" },
+    { id: "ayuda", href: `${prefix}ayuda/`, label: "Ayuda" },
   ];
 
   const activeKey = page.startsWith("demo-") ? "demos" : page;
@@ -199,6 +200,9 @@ export function mountGlobalShell(page, prefix) {
             <a href="${prefix}demos/">Demos</a>
             <a href="${prefix}documentacion/">Documentación</a>
             <a href="${prefix}atribuciones/">Atribuciones</a>
+            <a href="${prefix}ayuda/">Ayuda</a>
+            <a href="https://github.com/Lott-Campuzano/nostalgia-ui/issues/new" target="_blank" rel="noreferrer noopener">Abrir Issue</a>
+            <a href="mailto:lott-campuzano@proton.me">lott-campuzano@proton.me</a>
             <a href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub</a>
           </div>
         </div>
