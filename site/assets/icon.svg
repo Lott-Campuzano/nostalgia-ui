@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Nostalgia UI">
+  <defs>
+    <linearGradient id="ng-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11151d"/>
+      <stop offset="100%" stop-color="#0a0d13"/>
+    </linearGradient>
+    <linearGradient id="ng-left-face" x1="78" y1="74" x2="108" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cfd6e3"/>
+      <stop offset="35%" stop-color="#f2f5fa"/>
+      <stop offset="72%" stop-color="#bcc5d4"/>
+      <stop offset="100%" stop-color="#e3e8f1"/>
+    </linearGradient>
+    <linearGradient id="ng-left-prism" x1="74" y1="78" x2="74" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="28%" stop-color="#fbbf24"/>
+      <stop offset="52%" stop-color="#4ade80"/>
+      <stop offset="78%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="ng-diag" x1="76" y1="74" x2="182" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#e6ebf3"/>
+      <stop offset="100%" stop-color="#cfd7e6"/>
+    </linearGradient>
+    <linearGradient id="ng-right" x1="152" y1="74" x2="182" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d7dee9"/>
+      <stop offset="50%" stop-color="#eef2f8"/>
+      <stop offset="100%" stop-color="#c4cddb"/>
+    </linearGradient>
+    <linearGradient id="ng-caustic" x1="76" y1="78" x2="128" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.88"/>
+      <stop offset="36%" stop-color="#fde047" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="#38bdf8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ng-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="url(#ng-bg)"/>
+  <rect x="2" y="2" width="252" height="252" rx="50" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- Subtle prismatic light leak left of vertical bar -->
+  <path d="M74 74L112 126L108 182L74 182Z" fill="url(#ng-caustic)" filter="url(#ng-glow)" opacity="0.55"/>
+  <!-- Left vertical stem -->
+  <polygon points="78,74 102,74 102,182 78,182" fill="url(#ng-left-face)"/>
+  <!-- Left prismatic bevel edge -->
+  <polygon points="78,74 84,80 84,176 78,182" fill="url(#ng-left-prism)" opacity="0.92"/>
+  <polygon points="78,182 84,176 98,176 102,182" fill="#9fb0c8"/>
+  <polygon points="102,74 96,80 96,176 102,182" fill="#b7c3d4" opacity="0.7"/>
+  <!-- Right vertical stem -->
+  <polygon points="154,74 178,74 178,182 154,182" fill="url(#ng-right)"/>
+  <polygon points="154,74 160,80 160,176 154,182" fill="#aeb9cc"/>
+  <polygon points="178,74 172,80 172,176 178,182" fill="#f8fafc" opacity="0.85"/>
+  <polygon points="154,74 178,74 172,80 160,80" fill="#ffffff"/>
+  <polygon points="154,182 160,176 172,176 178,182" fill="#9ba8bd"/>
+  <!-- Diagonal ribbon (on top, beveled metallic glass) -->
+  <polygon points="78,74 104,74 178,182 152,182" fill="url(#ng-diag)"/>
+  <!-- Top crisp bevel facet + rainbow caustic strip along diagonal -->
+  <polyline points="78,74 152,182" stroke="url(#ng-left-prism)" stroke-width="4" opacity="0.75"/>
+  <polyline points="82,76 104,76 175,180" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.9" fill="none"/>
+  <polygon points="78,74 104,74 101,80 86,80" fill="#ffffff"/>
+  <polygon points="152,182 178,182 172,176 156,176" fill="#96a3b8"/>
+</svg>

@@ -76,6 +76,7 @@ copyTree(path.join(ROOT, "packages", "nostalgia-css", "src"), path.join(LIB_DIR,
 // 2. Copiar app del sitio -> docs/app/
 cleanDir(APP_DIR);
 copyTree(path.join(ROOT, "site", "src"), APP_DIR, false);
+copyTree(path.join(ROOT, "site", "assets"), path.join(DOCS_DIR, "assets"), false);
 
 // 3. Generar páginas HTML estáticas limpias por ruta
 const ROUTES = [
@@ -169,7 +170,10 @@ function renderPageHtml(route) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${route.title}</title>
     <meta name="description" content="${route.description}" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="${prefix}assets/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="${prefix}lib/src/tokens/base.css" />
     <link rel="stylesheet" href="${prefix}lib/src/glass/fallback.css" />
     <link rel="stylesheet" href="${prefix}lib/engines/bokeh/fallback.css" />

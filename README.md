@@ -1,3 +1,5 @@
+<p align="center"><img src="site/assets/icon.svg" width="88" height="88" alt="Nostalgia UI" /></p>
+
 # Nostalgia (`v1.0`)
 
 [English](#english) · [Español](#español) · [Live Site](https://lott-campuzano.github.io/nostalgia-ui/)
