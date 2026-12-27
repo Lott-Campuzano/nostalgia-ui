@@ -153,6 +153,14 @@ const ROUTES = [
       "Licencia MIT de Nostalgia v1 y enlaces a proyectos oficiales y librerías PBR CC0.",
   },
   {
+    out: "ayuda/index.html",
+    depth: 1,
+    page: "ayuda",
+    title: "Ayuda y solución de problemas — Nostalgia v1",
+    description:
+      "Centro de ayuda de autoservicio de Nostalgia v1: Getting Started, problemas frecuentes con solución y canales oficiales de contacto.",
+  },
+  {
     out: "404.html",
     depth: 0,
     page: "home",

@@ -16,6 +16,7 @@ import {
 import { renderDemoCamaraPage } from "./pages/demo-camara.js";
 import { renderDemoVasoPage } from "./pages/demo-vaso.js";
 import { renderDemoArquitecturaPage } from "./pages/demo-arquitectura.js";
+import { renderAyudaPage } from "./pages/ayuda.js";
 
 const page = document.body.dataset.page || "home";
 const prefix = document.body.dataset.rootPrefix || "./";
@@ -51,6 +52,9 @@ if (main) {
       break;
     case "atribuciones":
       renderAttributionsPage(main, prefix);
+      break;
+    case "ayuda":
+      renderAyudaPage(main, prefix);
       break;
     default:
       renderHomePage(main, prefix);
