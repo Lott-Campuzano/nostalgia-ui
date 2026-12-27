@@ -183,6 +183,9 @@ export function mountGlobalShell(page, prefix) {
             <a href="https://github.com/Lott-Campuzano/nostalgia-ui" target="_blank" rel="noreferrer noopener">GitHub</a>
           </div>
         </div>
+        <p class="site-footer-signature">
+          Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noreferrer noopener">Lott Campuzano</a>
+        </p>
       </footer>
     `;
   }

@@ -657,3 +657,27 @@ input[type="range"] {
 .site-footer a:hover {
   text-decoration: underline;
 }
+
+.site-footer-signature {
+  width: min(100% - clamp(1.25rem, 4vw, 3rem), 78rem);
+  margin: 1.25rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--nui-border);
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--nui-fg-muted);
+  opacity: 0.78;
+}
+
+.site-footer-signature a {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.site-footer-signature a:hover {
+  color: var(--nui-fg);
+  text-decoration: none;
+}
