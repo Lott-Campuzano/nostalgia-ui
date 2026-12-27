@@ -16,7 +16,7 @@ const DEFAULT_STATE = {
   accents: ["#3b5bdb", "#0b7285"],
   variant: "expressive",
   contrast: "standard",
-  seedFont: "Fraunces",
+  seedFont: "IBM Plex Sans",
   lowPower: false,
 };
 
@@ -77,6 +77,8 @@ export function applyGlobalSystem() {
     opacity: state.lowPower || reducedTransparency ? 0.99 : 0.94,
   });
   applySerifaPreset(root, state.seedFont);
+  root.style.setProperty("--nui-font-display", '"IBM Plex Sans", "Inter", system-ui, sans-serif');
+  root.style.setProperty("--nui-font-sans", '"Inter", system-ui, -apple-system, sans-serif');
   root.dataset.nostalgiaLowPower = state.lowPower ? "true" : "false";
   return theme;
 }
@@ -109,6 +111,14 @@ function syncHeaderControls() {
 
 export function mountGlobalShell(page, prefix) {
   applyGlobalSystem();
+  if (typeof document !== "undefined" && !document.getElementById("nui-ambient-canvas")) {
+    const bg = document.createElement("div");
+    bg.id = "nui-ambient-canvas";
+    bg.className = "nui-ambient-canvas";
+    bg.setAttribute("aria-hidden", "true");
+    bg.innerHTML = '<span class="nui-bokeh-orb nui-bokeh-a"></span><span class="nui-bokeh-orb nui-bokeh-b"></span><span class="nui-bokeh-orb nui-bokeh-c"></span><span class="nui-grain-veil"></span>';
+    document.body.prepend(bg);
+  }
 
   const headerHost = document.getElementById("app-header");
   const footerHost = document.getElementById("app-footer");
@@ -127,9 +137,9 @@ export function mountGlobalShell(page, prefix) {
 
   if (headerHost) {
     headerHost.innerHTML = `
-      <header class="site-header">
+      <header class="site-header nui-glass-shell">
         <div class="site-nav-inner">
-          <a class="site-wordmark" href="${prefix}">Nostalgia</a>
+          <a class="site-wordmark" href="${prefix}"><img src="${prefix}assets/icon.svg" alt="" width="28" height="28" class="site-wordmark-icon" /><span>Nostalgia</span></a>
           <nav class="site-nav-links" aria-label="Navegación principal">
             ${navItems
               .map(
@@ -141,6 +151,12 @@ export function mountGlobalShell(page, prefix) {
               .join("")}
           </nav>
           <div class="site-nav-controls">
+            <select class="variant-select" data-global-variant aria-label="Variante cromática de Pigmento" title="Variante de Pigmento">
+              <option value="expressive" ${state.variant === "expressive" ? "selected" : ""}>Expressive</option>
+              <option value="tonal_spot" ${state.variant === "tonal_spot" ? "selected" : ""}>Tonal</option>
+              <option value="vibrant" ${state.variant === "vibrant" ? "selected" : ""}>Vibrant</option>
+              <option value="monochrome" ${state.variant === "monochrome" ? "selected" : ""}>Mono</option>
+            </select>
             <label class="accent-dot-picker" title="Color acento reactivo de Pigmento">
               <span>Acento</span>
               <input type="color" data-global-accent value="${state.accents[0]}" aria-label="Color acento de Pigmento" />
@@ -162,6 +178,9 @@ export function mountGlobalShell(page, prefix) {
     headerHost.querySelector("[data-global-low-power]")?.addEventListener("click", () => {
       updateSiteState({ lowPower: !state.lowPower });
     });
+    headerHost.querySelector("[data-global-variant]")?.addEventListener("change", (e) => {
+      updateSiteState({ variant: e.target.value });
+    });
     headerHost.querySelector("[data-global-accent]")?.addEventListener("input", (e) => {
       const next = [...state.accents];
       next[0] = e.target.value;
@@ -171,7 +190,7 @@ export function mountGlobalShell(page, prefix) {
 
   if (footerHost) {
     footerHost.innerHTML = `
-      <footer class="site-footer">
+      <footer class="site-footer nui-glass-shell">
         <div class="site-footer-inner">
           <span>© 2026 Lott Campuzano — Nostalgia · Licencia MIT.</span>
           <div style="display:flex;flex-wrap:wrap;gap:1rem">
